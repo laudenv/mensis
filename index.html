@@ -22,7 +22,7 @@ h3{font-size:1.2rem;font-weight:600}
 p{margin:0 0 1em}
 a{color:var(--logo)}
 :focus-visible{outline:3px solid var(--logo);outline-offset:3px}
-:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}   /* veilige zones links/rechts: notch, Dynamic Island, uitsparingen */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}   /* veilige zones (notch, Dynamic Island, statusbalk, homeknop-balk, uitsparingen): echte waarden van het toestel */
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(24px,var(--sar)) 0 max(24px,var(--sal))}
 
 /* Logo: M in MV Boli, rest in Segoe Print (valt terug op een handschriftlettertype) */
@@ -31,7 +31,7 @@ a{color:var(--logo)}
 .logo.big{font-size:clamp(3rem,10vw,5.5rem);display:inline-block}
 
 /* Vaste balk */
-header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(248,241,232,.82);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(113,54,83,.12)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:var(--sat);background:rgba(248,241,232,.82);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(113,54,83,.12)}
 .bar{max-width:1000px;margin:0 auto;padding:0 max(24px,var(--sar)) 0 max(24px,var(--sal));height:60px;display:flex;align-items:center;justify-content:space-between}
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
 nav a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500;transition:background .2s}
@@ -44,7 +44,7 @@ nav a[aria-current=page]{background:var(--logo);color:var(--bg)}
 .burger[aria-expanded=true] span:nth-child(2){opacity:0}
 .burger[aria-expanded=true] span:nth-child(3){top:21px;transform:rotate(-45deg)}
 
-main{padding-top:calc(60px + env(safe-area-inset-top))}
+main{padding-top:calc(60px + var(--sat))}
 .page{display:none;padding:120px 0 96px}
 .page.on{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0}to{opacity:1}}
@@ -56,7 +56,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top))}
 /* Home */
 #home.page{padding-top:0}
 .logo-img{display:block}.logo-img img{display:block;height:37px;width:auto}
-.hero{min-height:calc(100svh - 60px - env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 0 64px}
+.hero{min-height:calc(100svh - 60px - var(--sat));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 0 64px}
 .hero h1{color:#2d2029;font-size:clamp(2.3rem,6.3vw,4.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:0 0 28px;text-wrap:balance}
 .lead{font-size:clamp(1.1rem,2.4vw,1.4rem);color:#7a655c;max-width:42ch;margin:0 auto 36px}
 .btn.dark{background:#1a1a1a;color:#fff;min-height:58px;padding:0 36px;font-size:1.15rem}
@@ -66,7 +66,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top))}
 .blk{margin-top:clamp(80px,12vw,150px)}
 .blk:first-of-type{margin-top:0}
 .t{text-align:center;color:#2d2029;font-size:clamp(2rem,6vw,3.6rem);font-weight:600;letter-spacing:-.03em;margin:0 0 20px}
-.hl{color:#95677C}
+.hl{display:block;color:#95677C}
 .intro{text-align:center;color:#7a655c;font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:52ch;margin:0 auto}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,6vw,64px)}
 .card{position:relative;overflow:hidden;border-radius:clamp(32px,5vw,44px);background:var(--card);color:#fff7f0;box-shadow:0 20px 50px rgba(113,54,83,.2)}
@@ -86,7 +86,7 @@ main{padding-top:calc(60px + env(safe-area-inset-top))}
 .photo{aspect-ratio:4/5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .photo:focus-visible{outline:3px solid var(--logo);outline-offset:4px}
-footer{padding:48px max(24px,var(--sar)) calc(40px + env(safe-area-inset-bottom)) max(24px,var(--sal));text-align:center;color:var(--muted);font-size:.9rem}
+footer{padding:48px max(24px,var(--sar)) calc(40px + var(--sab)) max(24px,var(--sal));text-align:center;color:var(--muted);font-size:.9rem}
 .plink{display:block;margin:0 auto;background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 dialog{border:0;border-radius:32px;padding:clamp(24px,5vw,40px);max-width:520px;width:calc(100% - 40px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(36,20,30,.35)}
 dialog::backdrop{background:rgba(45,32,41,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -105,7 +105,7 @@ form{max-width:640px;margin:0 auto;background:var(--card);color:#fff;border-radi
 .row.p{grid-template-columns:.8fr 1.2fr}
 label,fieldset{display:grid;gap:10px;font-weight:500;font-size:1rem;border:0;padding:0;margin:0;min-width:0}
 legend{padding:0;margin-bottom:12px;font-size:1.05rem;font-weight:500}
-legend small{color:rgba(255,255,255,.7);font-weight:400;font-size:1rem}
+legend small{display:block;margin-top:4px;color:rgba(255,255,255,.7);font-weight:400;font-size:1rem}
 input:not([type=radio]),textarea{width:100%;font:inherit;font-size:16px;height:56px;padding:0 24px;border:2px solid transparent;border-radius:999px;background:#fff7f0;color:#3a1f2e;transition:border-color .2s,box-shadow .2s}
 textarea{height:auto;min-height:150px;padding:20px 24px;border-radius:32px;resize:vertical}
 input:not([type=radio]):focus,textarea:focus{outline:none;border-color:var(--logo);box-shadow:0 0 0 4px rgba(255,247,240,.4)}
@@ -128,7 +128,7 @@ form .btn::after{content:'\2192'}
 
 @media(max-width:760px){
   .burger{display:block}
-  nav{position:fixed;top:calc(60px + env(safe-area-inset-top));left:0;right:0;background:var(--bg);box-shadow:var(--shadow);padding:8px max(24px,var(--sar)) calc(20px + env(safe-area-inset-bottom,0px)) max(24px,var(--sal));max-height:calc(100svh - 60px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
+  nav{position:fixed;top:calc(60px + var(--sat));left:0;right:0;background:var(--bg);box-shadow:var(--shadow);padding:8px max(24px,var(--sar)) calc(20px + var(--sab)) max(24px,var(--sal));max-height:calc(100svh - 60px - var(--sat));overflow-y:auto;overscroll-behavior:contain;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
   nav.open{transform:none;opacity:1;visibility:visible}
   nav ul{flex-direction:column;gap:0}
   nav a{padding:16px 4px;border-radius:0;font-size:1.15rem;border-bottom:1px solid rgba(113,54,83,.12)}
@@ -250,7 +250,7 @@ button.chip:hover svg{stroke:var(--bg)}
 
 footer{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,3vw,32px);padding:48px 24px 0}
 footer .sky{height:clamp(96px,15vw,170px);width:auto;display:block;flex:none;user-select:none;pointer-events:none}
-footer .ftxt{text-align:left;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+footer .ftxt{text-align:left;padding-bottom:calc(10px + var(--sab))}
 footer .plink{margin:0 auto}
 
 footer{justify-content:flex-start;padding:64px 24px 0 0;gap:clamp(16px,3vw,40px)}
@@ -258,7 +258,7 @@ footer .sky{height:clamp(200px,38vw,540px)}
 
 footer{--sw:clamp(64px,calc(50vw - 112px),640px);position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:64px 24px 0;min-height:calc(var(--sw)*.842 + 64px)}
 footer .sky{position:absolute;left:var(--sal);bottom:0;width:var(--sw);height:auto}
-footer .ftxt{text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom)*.5)}
+footer .ftxt{text-align:center;padding-bottom:calc(14px + var(--sab)*.5)}
 footer .ftxt{white-space:nowrap}
 
 main{position:relative;z-index:1}
@@ -364,7 +364,7 @@ footer .social svg{display:block;width:100%;height:100%}
 /* Vastgepinde kaart: groter op brede schermen; kleinere schermen blijven zoals ze waren.
    De hoogte is zo gekozen dat de gekantelde kaart (12 graden) met zijn bovenrand nét onder de vaste balk
    blijft (60px + ruimte), dus nooit weggesneden wordt; 1,13 volgt uit de kanteling en de beeldverhouding */
-@media(min-width:1200px){.hero-map{height:min(calc((102svh - 76px - env(safe-area-inset-top,0px)) / 1.13),1500px,60vw)}}
+@media(min-width:1200px){.hero-map{height:min(calc((102svh - 76px - var(--sat)) / 1.13),1500px,60vw)}}
 
 /* Onderaan elke pagina: .fill is een leeg blokje waarvan het scriptje onderaan de hoogte zet, zodat je, helemaal
    naar beneden gescrold, een open stuk hebt tussen de vaste balk en de footer, waarin de onderkant van het
@@ -373,7 +373,7 @@ footer .social svg{display:block;width:100%;height:100%}
 .page{padding-bottom:32px}
 /* Op lage, brede schermen mag de footer-illustratie niet hoger worden dan er onder de vaste balk
    nog plaats laat voor 'Samen maken we het verschil' (anders schuift die uit beeld) */
-footer{--sw:clamp(64px,min(calc(50vw - 112px),calc((100svh - 300px - env(safe-area-inset-top,0px)) / .842)),640px)}
+footer{--sw:clamp(64px,min(calc(50vw - 112px),calc((100svh - 300px - var(--sat)) / .842)),640px)}
 /* Mobiel: de skyline onderaan vult de volle schermbreedte (--tw, de gemeten tekstbreedte, wordt dan niet meer gebruikt).
    Privacy + copyright staan op dezelfde plek als eerst, maar nu in de achtergrondkleur bovenop de skyline.
    Op mobiel gebruikt de skyline een eigen afbeelding (<picture> in de footer): daar staat het beeldje linksonder. */
@@ -383,11 +383,11 @@ footer picture{display:contents}
 footer{--sw:calc(100vw - var(--sal) - var(--sar))}
 footer{padding-top:0;min-height:calc(var(--sw)*.842)}
 footer .ftxt{position:relative;z-index:1;color:var(--bg)}
-footer .social{left:auto;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px)*.5);gap:12px}
+footer .social{left:auto;right:calc(16px + var(--sar));bottom:calc(12px + var(--sab)*.5);gap:12px}
 footer .social a{width:28px;height:28px;color:var(--bg)}
 footer .social a::after{inset:-8px}
 }
-@media(max-width:340px){footer .social{right:calc(10px + env(safe-area-inset-right,0px));gap:8px}footer .social a{width:24px;height:24px}footer .social a::after{inset:-10px}}
+@media(max-width:340px){footer .social{right:calc(10px + var(--sar));gap:8px}footer .social a{width:24px;height:24px}footer .social a::after{inset:-10px}}
 
 /* Kaartjes-stapel op gsm: '1 op 8' bovenop, de volgende kaartjes steken er rechts net achter uit; tikken = bovenste vliegt weg, volgende komt naar voren */
 .cards.flips.ss{display:block!important}
@@ -401,7 +401,7 @@ footer .social a::after{inset:-8px}
 .ss-stack>.sl[data-pos="3"],.ss-stack>.sl[data-pos="4"],.ss-stack>.sl[data-pos="5"]{transform:translateX(30px) scale(.86);z-index:1;opacity:0}
 .ss-stack>.sl.out{transform:translateX(-115%) rotate(-9deg)!important;opacity:0!important;z-index:7!important;transition:transform .5s cubic-bezier(.5,0,.75,.4),opacity .5s ease .08s}
 .ss-stack>.sl.nt{transition:none!important}
-.ss-stack .card.back{transform:none!important}
+.ss-stack .card.back{transform:translateZ(0)!important}
 .ss-stack>.sl:not(:first-child) .cue,.ss-stack.rd .cue{display:none}   /* tikicoontje alleen op de eerste kaart, en niet meer zodra je één keer helemaal rond bent */
 .ss-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
 .ss-dots button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(113,54,83,.25);cursor:pointer;transition:width .3s ease,background .3s ease;-webkit-tap-highlight-color:transparent}
@@ -410,7 +410,38 @@ footer .social a::after{inset:-8px}
 @media(prefers-reduced-motion:reduce){.ss-stack>.sl,.ss-stack>.sl.out{transition:none}}
 /* Op gsm vullen de roze bolletjes sneller in (alles wat daarvoor en daarna gebeurt blijft gelijk) */
 @media(max-width:760px){.dots.k{--s:400ms}.dots.a{--s:20ms}.dots i{transition:background .4s,transform .4s}}
+
+/* reserve voor toestellen zonder cqw-eenheden (iOS < 16): het vingertje blijft klein, past bij het kaartje en staat rechtsonder */
+@supports not (width:1cqw){
+.fl .cue{top:auto;bottom:clamp(10px,4vw,16px);right:clamp(10px,4vw,16px);width:clamp(20px,7.5vw,32px);height:clamp(20px,7.5vw,32px)}
+.fl .cue svg{max-width:100%;max-height:100%}
+}
+/* Tekst blijft altijd binnen zijn blokje: lange woorden breken af, kinderen van grids/flexboxen mogen krimpen */
+.card,.perk,.chip,.plan,form,.pakinfo,.head,.hero{overflow-wrap:break-word}
+.chip{max-width:100%}
+.chip span,.perk h3,.perk p,.sol h4,.sol p,legend,label,.fine,.msg,.ferr{min-width:0;overflow-wrap:anywhere}
+.plan{min-width:0;gap:clamp(10px,2.6vw,14px);padding:0 clamp(12px,3.6vw,28px)}
+.plan i{width:clamp(26px,7vw,32px);height:clamp(26px,7vw,32px)}
+/* '1 pakje' / '2 pakjes' en het adres staan naast elkaar zolang ze echt passen, anders onder elkaar */
+.plans-c,.addr{container-type:inline-size}
+.addr{display:grid;gap:20px}
+@container (max-width:287px){.plans{grid-template-columns:1fr}}
+@container (max-width:239px){.row.s,.row.p{grid-template-columns:1fr}}
+@media(max-width:383px){.plans{grid-template-columns:1fr}}   /* reserve voor oudere browsers zonder container queries */
+@media(max-width:331px){.row.s,.row.p{grid-template-columns:1fr}}
+/* kaartjes-stapel: geen 3D en eigen laag, zodat de afgeronde hoeken ook op oudere toestellen tijdens het animeren rond blijven */
+.ss-stack .fl,.ss-stack .fl-in{perspective:none;-webkit-transform-style:flat;transform-style:flat}
+.ss-stack .card{-webkit-backface-visibility:visible;backface-visibility:visible;isolation:isolate;-webkit-transform:translateZ(0)!important;transform:translateZ(0)!important}
 </style>
+<script>
+// Voor schermsimulators die de veilige zones alleen tekenen maar niet doorgeven: open de site met ?safe=boven,rechts,onder,links
+// (in px, bv. ?safe=59,0,34,0 voor een iPhone 15/16 of ?safe=24,0,0,0 voor een Pixel 8). Zonder parameter gelden de echte waarden van het toestel.
+(function(){try{
+  var q=new URLSearchParams(location.search).get('safe');if(!q)return;
+  var v=q.split(',').map(function(x){x=parseFloat(x);return isFinite(x)&&x>=0?x:0}),r=document.documentElement.style;
+  r.setProperty('--sat',(v[0]||0)+'px');r.setProperty('--sar',(v[1]||0)+'px');r.setProperty('--sab',(v[2]||0)+'px');r.setProperty('--sal',(v[3]||0)+'px');
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header>
@@ -429,7 +460,7 @@ footer .social a::after{inset:-8px}
 
 <section class="page" id="home" aria-labelledby="h-home">
 <div class="hero">
-<h1 id="h-home">Maandverband gratis<br> tot aan je deur gebracht,<br> <span class="hl">dankzij onze sponsors.</span></h1>
+<h1 id="h-home">Maandverband gratis<br> tot aan je deur gebracht,<span class="hl">dankzij onze sponsors.</span></h1>
 <p class="lead">Kies hoeveel pakjes je nodig hebt en wij bezorgen ze gratis bij je thuis.</p>
 <a class="btn dark" href="#bestellen">Gratis bestellen</a>
 </div>
@@ -492,14 +523,14 @@ footer .social a::after{inset:-8px}
 <div class="pakinfo" id="pakinfo"><div><p>We verpakken telkens 10 maandverbanden per pakje, omdat een groter pakje niet door de brievenbus past. Zo kunnen we het gemakkelijk bij je thuis bezorgen. Bestel je 2 pakjes, dan heb je genoeg voor de maand.</p></div></div>
 <form data-type="bestelling" novalidate>
 <fieldset><legend>Hoeveel wil je er?</legend>
-<div class="plans">
+<div class="plans-c"><div class="plans">
 <label class="plan"><input type="radio" name="aantal" value="1" checked><i></i>1 pakje</label>
 <label class="plan"><input type="radio" name="aantal" value="2"><i></i>2 pakjes</label>
-</div></fieldset>
+</div></div></fieldset>
 <hr>
 <label>E-mailadres<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
-<fieldset><legend>Waar mogen we het bezorgen? <small>(Leuven en deelgemeenten)</small></legend>
-<div style="display:grid;gap:20px">
+<fieldset><legend>Waar mogen we het bezorgen?<small>(Leuven en deelgemeenten)</small></legend>
+<div class="addr">
 <div class="row s"><label>Straat<input name="straat" autocomplete="address-line1" required></label><label>Huisnummer<input name="huisnummer" autocomplete="address-line2" required></label></div>
 <div class="row p"><label>Postcode<input name="postcode" value="3000" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" required></label><label>Plaats<input name="plaats" value="Leuven" autocomplete="address-level2" required></label></div>
 <p class="ferr" id="adres-err" role="alert" hidden>Voorlopig leveren wij hier nog niet</p>
